@@ -19,9 +19,22 @@
 @font-face{font-family:'Lato';font-style:normal;font-weight:700;src:url('/fonts/lato-v24-latin-700.woff2') format('woff2');font-display:swap;}
 </style>
 <link rel="icon" type="image/x-icon" href="https://signal.meltke.com/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="https://signal.meltke.com/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://signal.meltke.com/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://signal.meltke.com/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="https://signal.meltke.com/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="57x57" href="https://signal.meltke.com/apple-touch-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="https://signal.meltke.com/apple-touch-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="https://signal.meltke.com/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="https://signal.meltke.com/apple-touch-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="https://signal.meltke.com/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="https://signal.meltke.com/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="https://signal.meltke.com/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="https://signal.meltke.com/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://signal.meltke.com/apple-touch-icon-180x180.png">
 <link rel="apple-touch-icon" href="https://signal.meltke.com/apple-touch-icon.png">
 <meta name="msapplication-TileColor" content="#C00000">
+<meta name="msapplication-TileImage" content="https://signal.meltke.com/ms-icon-144x144.png">
 <meta name="theme-color" content="#C00000">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="description" content="Interactive policy iteration simulation. Drag the sliders and watch reward numbers change agent strategy in real time. Companion to Signal 06 on the ROME incident.">
@@ -39,9 +52,9 @@
 <meta name="twitter:description" content="Interactive policy iteration simulation. Drag the sliders and watch the agent's route and reasoning change." >
 <meta name="twitter:image" content="https://signal.meltke.com/Frank_Meltke.png">
 <meta name="twitter:site" content="@frankmeltke">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://signal.meltke.com/rl-pathfinding.html","url":"https://signal.meltke.com/rl-pathfinding.html","name":"RL Pathfinding: How Reward Shapes Agent Behavior","isPartOf":{"@type":"WebSite","@id":"https://signal.meltke.com/#website","name":"Signal by Frank Meltke","url":"https://signal.meltke.com/"},"author":{"@type":"Person","@id":"https://meltke.com/#person","name":"Frank Meltke","url":"https://meltke.com"},"datePublished":"2026-06-10","dateModified":"2026-09-07"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://signal.meltke.com/rl-pathfinding.html","url":"https://signal.meltke.com/rl-pathfinding.html","name":"RL Pathfinding: Reward Structure Shapes Agent Strategy | Signal","isPartOf":{"@type":"WebSite","@id":"https://signal.meltke.com/#website","name":"Signal by Frank Meltke","url":"https://signal.meltke.com/"},"author":{"@type":"Person","@id":"https://meltke.com/#person","name":"Frank Meltke","url":"https://meltke.com"},"datePublished":"2026-06-10","dateModified":"2026-09-07"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Signal","item":"https://signal.meltke.com/"},{"@type":"ListItem","position":2,"name":"RL Pathfinding","item":"https://signal.meltke.com/rl-pathfinding.html"}]}]}</script>
 <style>
-:root{--primary-red:#C00000;--deep-charcoal:#404040;--warm-white:#F8F6F3;--warm-gray-light:#E5E2DD;--warm-gray-medium:#9A9590;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Lato',system-ui,sans-serif;}
+:root{--primary-red:#C00000;--deep-charcoal:#404040;--warm-white:#F8F6F3;--warm-gray-light:#E5E2DD;--warm-gray-medium:#A8A5A0;--warm-gray-dark:#6B6B6B;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Lato',system-ui,sans-serif;}
 *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
 body{font-family:var(--font-sans);background:var(--warm-white);color:var(--deep-charcoal);min-height:100vh;display:flex;flex-direction:column;}
 header{padding:32px 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--warm-gray-light);}
@@ -63,8 +76,8 @@ main{flex:1;}
 .sim-title{font-family:var(--font-serif);font-size:1.6rem;font-weight:400;color:var(--warm-white);flex:1;}
 .sim-meta{font-size:0.78rem;color:var(--warm-gray-medium);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;}
 .sim-btn{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background 0.2s;}
-.sim-btn-pause{background:#3a4a7a;color:#fff;}.sim-btn-pause:hover{background:#4a5a9a;}
-.sim-btn-reset{background:#555;color:#fff;}.sim-btn-reset:hover{background:#666;}
+.sim-btn-pause{background:var(--primary-red);color:white;}.sim-btn-pause:hover{background:#D63E20;}
+.sim-btn-reset{background:var(--warm-gray-dark);color:white;}.sim-btn-reset:hover{background:var(--warm-gray-medium);}
 canvas#rlCanvas{display:block;width:100%;max-width:480px;margin:0 auto 20px;border-radius:6px;}
 .sim-legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:24px;}
 .legend-item{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--warm-gray-medium);}
@@ -74,11 +87,11 @@ canvas#rlCanvas{display:block;width:100%;max-width:480px;margin:0 auto 20px;bord
 .explanation-box{background:rgba(255,255,255,0.07);border-left:3px solid var(--primary-red);border-radius:0 8px 8px 0;padding:18px 20px;margin-bottom:24px;min-height:90px;transition:background 0.3s;}
 .explanation-label{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--primary-red);margin-bottom:8px;}
 .explanation-text{font-size:0.92rem;line-height:1.65;color:var(--warm-white);}
-.explanation-text strong{color:#7ac0f0;font-weight:600;}
+.explanation-text strong{color:white;font-weight:700;}
 
 .sim-route{display:flex;gap:8px;margin-bottom:20px;}
 .route-pill{flex:1;text-align:center;padding:8px 4px;border-radius:6px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;background:rgba(255,255,255,0.06);color:var(--warm-gray-medium);transition:all 0.3s;}
-.route-pill.active{background:var(--primary-red);color:#fff;}
+.route-pill.active{background:var(--primary-red);color:white;}
 
 .sim-sliders{display:flex;flex-direction:column;gap:18px;}
 .slider-row{display:flex;align-items:center;gap:14px;}

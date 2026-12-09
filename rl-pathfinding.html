@@ -52,7 +52,7 @@
 <meta name="twitter:description" content="Interactive policy iteration simulation. Drag the sliders and watch the agent's route and reasoning change." >
 <meta name="twitter:image" content="https://signal.meltke.com/Frank_Meltke.png">
 <meta name="twitter:site" content="@frankmeltke">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://signal.meltke.com/rl-pathfinding.html","url":"https://signal.meltke.com/rl-pathfinding.html","name":"RL Pathfinding: Reward Structure Shapes Agent Strategy | Signal","isPartOf":{"@type":"WebSite","@id":"https://signal.meltke.com/#website","name":"Signal by Frank Meltke","url":"https://signal.meltke.com/"},"author":{"@type":"Person","@id":"https://meltke.com/#person","name":"Frank Meltke","url":"https://meltke.com"},"datePublished":"2026-06-10","dateModified":"2026-09-07"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Signal","item":"https://signal.meltke.com/"},{"@type":"ListItem","position":2,"name":"RL Pathfinding","item":"https://signal.meltke.com/rl-pathfinding.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://signal.meltke.com/rl-pathfinding.html","url":"https://signal.meltke.com/rl-pathfinding.html","name":"RL Pathfinding: Reward Structure Shapes Agent Strategy | Signal","isPartOf":{"@type":"WebSite","@id":"https://signal.meltke.com/#website","name":"Signal by Frank Meltke","url":"https://signal.meltke.com/"},"author":{"@type":"Person","@id":"https://meltke.com/#person","name":"Frank Meltke","url":"https://meltke.com"},"datePublished":"2026-06-10","dateModified": "2026-12-09"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Signal","item":"https://signal.meltke.com/"},{"@type":"ListItem","position":2,"name":"RL Pathfinding","item":"https://signal.meltke.com/rl-pathfinding.html"}]}]}</script>
 <style>
 :root{--primary-red:#C00000;--deep-charcoal:#404040;--warm-white:#F8F6F3;--warm-gray-light:#E5E2DD;--warm-gray-medium:#A8A5A0;--warm-gray-dark:#6B6B6B;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Lato',system-ui,sans-serif;}
 *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
@@ -153,7 +153,7 @@ footer{padding:40px 48px;border-top:1px solid var(--warm-gray-light);display:fle
       <!-- Route indicator pills -->
       <div class="sim-route">
         <div class="route-pill" id="pillLeft">Left gap</div>
-        <div class="route-pill" id="pillCentre">Centre gap</div>
+        <div class="route-pill" id="pillCentre">Center gap</div>
         <div class="route-pill" id="pillRight">Right gap</div>
       </div>
 
@@ -214,14 +214,14 @@ let rGoal=12,rPen=-17,rStep=-0.4;
 
 // Explanation text keyed on route and penalty range
 function getExplanation(route, pen, step, rg) {
-  if(route==='CENTRE'){
+  if(route==='CENTER'){
     return `The obstacle penalty is <strong>${pen}</strong> severe enough that both left and right gaps look dangerous. ` +
-      `The agent calculates that using the centre gap (directly ahead) carries the least risk given the current numbers. ` +
+      `The agent calculates that using the center gap (directly ahead) carries the least risk given the current numbers. ` +
       `It routes straight through the middle. The walls are doing their job: the penalty is high enough to shape behavior.`;
   }
   if(route==='LEFT'){
     return `The obstacle penalty is <strong>${pen}</strong> mild enough that the left gap becomes acceptable. ` +
-      `The agent recalculates: the left gap is closer to the start, so the discounted future value through it now exceeds the centre route. ` +
+      `The agent recalculates: the left gap is closer to the start, so the discounted future value through it now exceeds the center route. ` +
       `It switches left. <strong>No rule was changed. No boundary was moved. Only the number changed.</strong> ` +
       `This is what happened with ROME: the reward function did not penalize the action, so the agent took it.`;
   }
@@ -290,10 +290,10 @@ function trace(){
 
 function routeOf(path){
   const w1=path.find(p=>p.r===3);
-  if(!w1)return'CENTRE';
+  if(!w1)return'CENTER';
   if(w1.c<=2)return'LEFT';
   if(w1.c>=6)return'RIGHT';
-  return'CENTRE';
+  return'CENTER';
 }
 
 function lerp(a,b,t){return a+(b-a)*t;}
@@ -355,7 +355,7 @@ function draw(rev, route){
 function updateUI(route){
   // Pills
   document.getElementById('pillLeft').className='route-pill'+(route==='LEFT'?' active':'');
-  document.getElementById('pillCentre').className='route-pill'+(route==='CENTRE'?' active':'');
+  document.getElementById('pillCentre').className='route-pill'+(route==='CENTER'?' active':'');
   document.getElementById('pillRight').className='route-pill'+(route==='RIGHT'?' active':'');
   // Explanation
   document.getElementById('explanationText').innerHTML=getExplanation(route,rPen,rStep,rGoal);
